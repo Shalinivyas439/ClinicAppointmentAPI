@@ -1,0 +1,208 @@
+[
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicAppointmentController",
+    "Method": "GetClinicAppointment",
+    "RelativePath": "api/ClinicAppointment/GetClinicAppointment",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicAppointmentController",
+    "Method": "GetClinicData",
+    "RelativePath": "api/ClinicAppointment/GetClinicData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicAppointmentController",
+    "Method": "GetClinicTimeSlots",
+    "RelativePath": "api/ClinicAppointment/GetClinicTimeSlots",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clinicId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "date",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicAppointmentController",
+    "Method": "InsertClinicAppointment",
+    "RelativePath": "api/ClinicAppointment/InsertClinicAppointment",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "bookAppointment",
+        "Type": "ClinicAppointment.Models.BookAppointmentEntity",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicRegistrationController",
+    "Method": "GetAllClinicData",
+    "RelativePath": "api/ClinicRegistration/GetAllClinicData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicRegistrationController",
+    "Method": "GetClinicCount",
+    "RelativePath": "api/ClinicRegistration/GetClinicCount",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicRegistrationController",
+    "Method": "InsertClinicData",
+    "RelativePath": "api/ClinicRegistration/InsertClinicData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clinicRegistration",
+        "Type": "ClinicAppointment.Models.ClinicRegistrationEntity",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicTimingController",
+    "Method": "GetAllClinicTiming",
+    "RelativePath": "api/ClinicTiming/GetAllClinicTiming",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicTimingController",
+    "Method": "GetClinicData",
+    "RelativePath": "api/ClinicTiming/GetClinicData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicTimingController",
+    "Method": "GetDaysData",
+    "RelativePath": "api/ClinicTiming/GetDaysData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicTimingController",
+    "Method": "GetPatientData",
+    "RelativePath": "api/ClinicTiming/GetPatientData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.ClinicTimingController",
+    "Method": "InsertClinicTiming",
+    "RelativePath": "api/ClinicTiming/InsertClinicTiming",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clinicTiming",
+        "Type": "ClinicAppointment.DTO.ClinicTimingDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.PatientRegistrationController",
+    "Method": "GetAllPatientData",
+    "RelativePath": "api/PatientRegistration/GetAllPatientData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.PatientRegistrationController",
+    "Method": "GetPatientCount",
+    "RelativePath": "api/PatientRegistration/GetPatientCount",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.PatientRegistrationController",
+    "Method": "InsertPatientData",
+    "RelativePath": "api/PatientRegistration/InsertPatientData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userRegistration",
+        "Type": "ClinicAppointment.Models.UserRegistrationEntity",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClinicAppointment.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[ClinicAppointment.WeatherForecast, ClinicAppointment, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

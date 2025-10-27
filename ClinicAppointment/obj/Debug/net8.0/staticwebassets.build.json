@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "lQ0lEJ0nDd/EF+udcLaiIQG03QCakWKb5YnpU74P9D8=",
+  "Source": "ClinicAppointment",
+  "BasePath": "_content/ClinicAppointment",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
