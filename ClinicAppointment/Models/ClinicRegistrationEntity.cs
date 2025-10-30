@@ -20,6 +20,7 @@ namespace ClinicAppointment.Models
         [StringLength(100)]
         public required string ClinicEmail { get; set; }
 
+        public required int Slottime { get; set; }
         public bool IsActive { get; set; }
     }
 }

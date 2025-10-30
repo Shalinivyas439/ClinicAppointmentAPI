@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using ClinicAppointment.BusinessLayer;
 using ClinicAppointment.DTO;
 using System.Globalization;
-
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ClinicAppointment.Controllers
 {
@@ -15,13 +15,17 @@ namespace ClinicAppointment.Controllers
     public class ClinicAppointmentController : ControllerBase
     {
         private readonly ApplicationDBContext _context;
+
         private readonly ICrudService<BookAppointmentEntity> _clinicAppointment;
 
         private readonly ILogger<ClinicAppointmentController> _logger;
 
         private readonly ClinicTimingBAL _clinicTimingBal;
 
-        public ClinicAppointmentController(ApplicationDBContext context, ClinicTimingBAL clinicTimingBal, ICrudService<BookAppointmentEntity> clinicAppointment, ILogger<ClinicAppointmentController> logger)
+        public ClinicAppointmentController(ApplicationDBContext context,
+                                           ClinicTimingBAL clinicTimingBal,
+                                           ICrudService<BookAppointmentEntity> clinicAppointment,
+                                           ILogger<ClinicAppointmentController> logger)
         {
             _context = context;
             _clinicAppointment = clinicAppointment;
@@ -30,57 +34,39 @@ namespace ClinicAppointment.Controllers
 
             _clinicTimingBal = clinicTimingBal;
         }
-        [HttpGet("GetClinicData")]
+
+        [HttpGet("/api/ClinicAppointment/GetClinicData")]
+
         public async Task<IActionResult> GetClinicData()
         {
             var clinic = await _clinicTimingBal.GetClinicData();
 
-            if (clinic == null || !clinic.Any())
+            if (!clinic.Any())
             {
                 return NotFound("No clinic found");
             }
             return Ok(clinic);
         }
 
+        
         [HttpGet("GetClinicTimeSlots")]
-        public async Task<IActionResult> GetClinicTimeSlots(int clinicId, string date)
+        public async Task<IActionResult> GetClinicTimeSlots(int clinicId, DateTime appointmentDate)
         {
-            if (!DateTime.TryParse(date, out DateTime appointmentDate))
+            if (clinicId <= 0)
             {
-                return BadRequest("Invalid date format.");
+                return BadRequest("Invalid clinic ID.");
             }
 
-            var dayOfWeek = (int)appointmentDate.DayOfWeek;
-            int mappedDayId = dayOfWeek == 0 ? 7 : dayOfWeek;
-
-            var timing = await _context.ClinicTimingEntity
-                .Where(t => t.ClinicID == clinicId && t.DayID == mappedDayId)
-                .FirstOrDefaultAsync();
-
-            if (timing == null)
+            if (appointmentDate == default)
             {
-                return NotFound("No timing found for this clinic and day.");
+                return BadRequest("Invalid appointment date.");
             }
 
-            var bookedSlots = await _context.BookAppointmentEntity
-                .Where(b => b.ClinicID == clinicId && b.AppointmentDate.Date == appointmentDate.Date)
-                .Select(b => b.AvailableSlot)
-                .ToListAsync();
+            var slots = await _clinicTimingBal.GetAvailableTimeSlotsAsync(clinicId, appointmentDate);
 
-            var slots = new List<string>();
-            var start = timing.OpeningTime;
-            var end = timing.ClosingTime;
-
-            while (start.AddMinutes(30) <= end)
+            if (slots.Count==0)
             {
-                var slot = $"{start:hh\\:mm tt} - {start.AddMinutes(30):hh\\:mm tt}";
-
-                if (!bookedSlots.Contains(slot))
-                {
-                    slots.Add(slot);
-                }
-
-                start = start.AddMinutes(30);
+                return NotFound("No slots found for this clinic and day.");
             }
 
             return Ok(slots);
@@ -94,21 +80,19 @@ namespace ClinicAppointment.Controllers
             {
                 return BadRequest(ModelState);
             }
-            //var opening = DateTime.ParseExact(clinicTiming.OpeningTime, "h:mm tt", CultureInfo.InvariantCulture);
-            //var closing = DateTime.ParseExact(clinicTiming.ClosingTime, "h:mm tt", CultureInfo.InvariantCulture);
+
             var result = new BookAppointmentEntity
             {
                 PatientName = bookAppointment.PatientName,
                 ClinicID = bookAppointment.ClinicID,
-                //ClinicName= bookAppointment.ClinicName,
                 AppointmentDate = bookAppointment.AppointmentDate,
                 AvailableSlot = bookAppointment.AvailableSlot,
-                
+
             };
 
             await _clinicAppointment.CreateAsync(bookAppointment);
 
-            return Ok(new { status = true, message = "Clinic Timing Inserted successfully" });
+            return Ok(new { status = true, message = "Your Slot Booked successfully" });
         }
 
         [HttpGet("GetClinicAppointment")]
@@ -117,23 +101,37 @@ namespace ClinicAppointment.Controllers
             var result = await (from book in _context.BookAppointmentEntity
                                 join clinic in _context.ClinicRegistrationEntity
                                 on book.ClinicID equals clinic.ClinicID
-                                select new
+                                select new BookAppointmentDTO
                                 {
-                                    book.AppointmentId,
-                                    book.PatientName,
-                                    book.ClinicID,
-                                    clinic.ClinicName,
-                                    AppointmentDate = book.AppointmentDate.ToString("dd/MM/yyyy"),
-                                    book.AvailableSlot
+                                    AppointmentId = book.AppointmentId,
+                                    PatientName = book.PatientName,
+                                    ClinicName = clinic.ClinicName,
+                                    AppointmentDate = book.AppointmentDate,
+
+                                    AvailableSlot = book.AvailableSlot
                                 }).ToListAsync();
 
-            if (result == null || !result.Any())
-            {
-                return NotFound("No Clinic Timing found");
-            }
 
             return Ok(result);
         }
 
+        [HttpGet("GetAppointmentByDate")]
+        public async Task<IActionResult> GetAppointmentByDate(DateTime date)
+        {
+            //if (!DateTime.TryParse(date, out DateTime appointmentDate))
+            //{
+            //    return BadRequest("Invalid date format.");
+            //}
+
+            var appointment = await _clinicTimingBal.GetAppointmentByDate(date);
+
+            if (!appointment.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(appointment);
+
+        }
     }
 }

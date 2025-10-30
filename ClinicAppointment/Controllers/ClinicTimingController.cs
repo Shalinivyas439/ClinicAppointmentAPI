@@ -16,12 +16,12 @@ namespace ClinicAppointment.Controllers
     {
         private readonly ApplicationDBContext _context;
         private readonly ICrudService<ClinicTimingEntity> _clinicTiming;
-        
+
         private readonly ILogger<ClinicTimingController> _logger;
 
         private readonly ClinicTimingBAL _clinicTimingBal;
 
-        public ClinicTimingController(ApplicationDBContext context,ClinicTimingBAL clinicTimingBal, ICrudService<ClinicTimingEntity> clinicTiming, ILogger<ClinicTimingController> logger)
+        public ClinicTimingController(ApplicationDBContext context, ClinicTimingBAL clinicTimingBal, ICrudService<ClinicTimingEntity> clinicTiming, ILogger<ClinicTimingController> logger)
         {
             _context = context;
             _clinicTiming = clinicTiming;
@@ -34,7 +34,7 @@ namespace ClinicAppointment.Controllers
         public async Task<IActionResult> GetClinicData()
         {
             var clinic = await _clinicTimingBal.GetClinicData();
-            
+
             if (clinic == null || !clinic.Any())
             {
                 return NotFound("No clinic found");
@@ -56,7 +56,7 @@ namespace ClinicAppointment.Controllers
         [HttpGet("GetPatientData")]
         public async Task<IActionResult> GetPatientData()
         {
-            var paitent = await _clinicTimingBal.GetPaitentData();
+            var paitent = await _clinicTimingBal.GetPatientData();
 
             if (paitent == null || !paitent.Any())
             {
@@ -84,8 +84,8 @@ namespace ClinicAppointment.Controllers
 
             await _clinicTiming.CreateAsync(timing);
 
-                return Ok(new { status = true, message = "Clinic Timing Inserted successfully" });
-            }
+            return Ok(new { status = true, message = "Clinic Timing Inserted successfully" });
+        }
         [HttpGet("GetAllClinicTiming")]
         public async Task<IActionResult> GetAllClinicTiming()
         {
@@ -113,6 +113,6 @@ namespace ClinicAppointment.Controllers
             return Ok(result);
         }
     }
-    }
+}
 
 

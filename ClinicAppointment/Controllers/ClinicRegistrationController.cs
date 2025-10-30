@@ -40,7 +40,8 @@ namespace ClinicAppointment.Controllers
                                     t1.ClinicName,
                                     t1.ParmanentAddress,
                                     t1.ClinicContactNumber,
-                                    t1.ClinicEmail
+                                    t1.ClinicEmail,
+                                    t1.Slottime
                                 } into g
                                 select new
                                 {
@@ -49,7 +50,8 @@ namespace ClinicAppointment.Controllers
                                     g.Key.ParmanentAddress,
                                     g.Key.ClinicContactNumber,
                                     g.Key.ClinicEmail,
-                                    Username = g.Select(x => x.login.Username).FirstOrDefault(),
+                                    g.Key.Slottime,
+                                    //Username = g.Select(x => x.login.Username).FirstOrDefault(),
                                     Password = g.Select(x => x.login.Password).FirstOrDefault()
                                 }).ToListAsync();
 
@@ -80,20 +82,15 @@ namespace ClinicAppointment.Controllers
                 await _clinicRegistration.CreateAsync(clinicRegistration);
                 // Step 2: Generate login ID and password
                 string clinicPrefix = clinicRegistration.ClinicName.Length >= 5
-    ? clinicRegistration.ClinicName.Substring(0, 5).ToLower()
-    : clinicRegistration.ClinicName.ToLower();
+                                    ? clinicRegistration.ClinicName.Substring(0, 5).ToLower()
+                                    : clinicRegistration.ClinicName.ToLower();
 
                 string contactSuffix = clinicRegistration.ClinicContactNumber.Length >= 4
-                    ? clinicRegistration.ClinicContactNumber.Substring(clinicRegistration.ClinicContactNumber.Length - 4)
-                    : clinicRegistration.ClinicContactNumber;
+                                     ? clinicRegistration.ClinicContactNumber.Substring(clinicRegistration.ClinicContactNumber.Length - 4)
+                                     : clinicRegistration.ClinicContactNumber;
 
                 string loginId = $"{clinicPrefix}_{contactSuffix}";
                 string password = GenerateFormattedPassword(10);
-
-
-                // Random 8-char password
-
-                // Step 3: Save login credentials
                 var loginEntity = new LoginEntity
                 {
                     Username = loginId,
@@ -106,10 +103,7 @@ namespace ClinicAppointment.Controllers
                 return Ok(new
                 {
                     status = true,
-                    message = "Clinic Registered successfully",
-                    loginId,
-                    password,
-
+                    
                 });
             }
             catch (Exception ex)
@@ -132,7 +126,7 @@ namespace ClinicAppointment.Controllers
         {
 
             var count = await _context.ClinicRegistrationEntity.CountAsync();
-            
+
             return Ok(count);
         }
 

@@ -9,7 +9,6 @@ namespace ClinicAppointment.Services
         private readonly ApplicationDBContext _dbContext;
         private readonly DbSet<T> _dbSet;
 
-        // Created CrudService By Naveen For comman crud operations
         public CrudService(ApplicationDBContext DbContext)
         {
             _dbContext = DbContext;
